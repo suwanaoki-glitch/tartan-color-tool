@@ -281,10 +281,11 @@ header .sub{font-size:9px;letter-spacing:5px}
 <h2>選択した色（並び替え・糸数・理由）</h2>
 <div class="settings-row">
 <div class="field-group">
-<label for="repeatCount">パターン繰り返し数</label>
+<label for="repeatCount">見本に並べる柄の数</label>
 <input type="number" id="repeatCount" value="6" min="1" max="12">
 </div>
 </div>
+<p style="font-size:12px;color:#888;margin:4px 0 8px;line-height:1.6">右の見本に、柄をいくつ並べて見せるかです。見え方が変わるだけで、応募する柄は変わりません。</p>
 <div class="selected-list" id="selectedList"></div>
 <div class="thread-rule">※ 糸の本数は必ず2の倍数になります（自動補正されます）<br>※ 並びの最初と最後の色が折り返し点（ピボット）になり、左右対称の柄になります（藤井寺タータンは左右対称で募集しています）<br>※ 違う色を2色以上使ってください（タータンの定義：2色以上の縞が縦横に交わる格子模様）</div>
 <div class="sett-info" id="settInfo"></div>
@@ -295,6 +296,7 @@ header .sub{font-size:9px;letter-spacing:5px}
 <div class="result-panel">
 <div class="preview-label">LIVE PREVIEW</div>
 <div class="view-mode"><button type="button" id="modeOrig" class="on">元の色で見る</button><button type="button" id="modeReg">登記所と同じ見た目で見る</button></div>
+<p class="view-hint" style="font-size:12px;color:#888;margin:4px 0 8px;line-height:1.6">ふつうは「元の色で見る」のままで大丈夫です。「登記所と同じ見た目」は、タータン登記所の見本画像（糸1本＝1点）に近い見え方で、くわしい方が確かめるためのものです。どちらで見ても、応募する柄は変わりません。</p>
 <div class="scale-note" id="scaleNote"></div>
 <div id="canvasWrap"><canvas id="tartanCanvas" width="760" height="760"></canvas></div>
 <div class="export-section">
@@ -808,7 +810,7 @@ function renderSelectedList() {
         <input type="text" class="reason" data-idx="${idx}" maxlength="20" ${dup ? 'disabled placeholder="同じ色は1つ目の理由を使います"' : 'placeholder="選定理由（20文字以内）※必須"'} value="${dup ? '' : escapeAttr(c.reason)}" aria-label="${c.name}の選定理由">
         <div class="meta-row">
           <label style="font-size:11px;color:#888;">糸の本数</label>
-          <input type="number" class="thread-input" data-idx="${idx}" value="${c.threads}" min="2" step="2" aria-label="${c.name}の糸の本数">
+          <input type="number" class="thread-input" data-idx="${idx}" value="${c.threads}" min="2" step="2" aria-label="${c.name}の糸の本数"><span style="font-size:12px;color:#888;">本</span>
         </div>
       </div>
       <div class="order-col">
